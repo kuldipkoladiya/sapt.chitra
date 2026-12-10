@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-background: #ffffff;
+  --accent-background: #fcf6f5;
+  --primary-paragraphs: #3a3a3a;
+  --accent-paragraphs: #3a3a3a;
+  --primary-headings: #2d2d2d;
+  --accent-headings: #2d2d2d;
+  --primary-details: #362d30;
+  --accent-details: #362d30;
+  --accent-brand: #a65561;
+  --max-page-width: 2267px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--primary-background);
+  --color-foreground: var(--primary-paragraphs);
+  --color-surface: var(--accent-background);
+  --color-heading: var(--primary-headings);
+  --color-accent: var(--accent-brand);
+  --font-sans: var(--font-barlow), "Barlow", sans-serif;
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--primary-background);
+  color: var(--primary-paragraphs);
+  font-family: var(--font-barlow), "Barlow", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* Pixieset Theme 4 Font Theme 3 exact typographic scale */
+.tfp-hero-title {
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-size: 2.625rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.313rem;
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .tfp-hero-title {
+    font-size: 3rem;
+    letter-spacing: 0.438rem;
+    line-height: 1.28;
+  }
+}
+
+.tfp-subtitle {
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.313rem;
+  line-height: 1.57;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .tfp-subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+.tfp-detail {
+  font-family: var(--font-barlow), "Barlow", sans-serif;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.188rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.tfp-nav-link {
+  font-family: var(--font-barlow), "Barlow", sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.125rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tfp-button-pill {
+  font-family: var(--font-barlow), "Barlow", sans-serif;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.188rem;
+  line-height: 1.66;
+  text-transform: uppercase;
+  border-radius: 50vh;
+  padding: 0.875rem 1.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.tfp-heading-display {
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  font-weight: 500;
+  color: var(--primary-headings);
+}
+
+/* Pixieset signature thin hairline arrows */
+.ps-arrow {
+  backface-visibility: hidden;
+  border-style: solid;
+  border-width: 1px 1px 0 0;
+  display: inline-block;
+  height: 12px;
+  margin: 2px;
+  min-height: 12px;
+  min-width: 12px;
+  opacity: 0.65;
+  position: relative;
+  vertical-align: middle;
+  width: 12px;
+  box-sizing: border-box;
+  transition: all 0.2s ease-out;
+}
+
+.ps-arrow::before {
+  box-shadow: inset 0 0 0 1px;
+  color: currentColor;
+  content: "";
+  height: 1px;
+  position: absolute;
+  right: 0;
+  top: -1px;
+  transform: rotate(-45deg);
+  transform-origin: right top;
+  box-sizing: border-box;
+  transition: all 0.2s ease-out;
+}
+
+.ps-arrow--left {
+  transform: rotate(-135deg);
+}
+
+.ps-arrow--right {
+  transform: rotate(45deg);
+}
+
+.ps-arrow--up {
+  transform: rotate(-45deg);
+}
+
+.ps-arrow--sm::before {
+  width: 40px;
+}
+
+.ps-arrow--sm.ps-arrow--left {
+  margin-right: 28px;
+}
+
+.ps-arrow--sm.ps-arrow--right {
+  margin-left: 28px;
+}
+
+.ps-arrow--md::before {
+  width: 70px;
+}
+
+.ps-arrow--md.ps-arrow--up {
+  margin-bottom: 58px;
+}
+
+.ps-arrow--xl::before {
+  width: 120px;
+}
+
+.ps-arrow--xl.ps-arrow--left {
+  margin-right: 108px;
+}
+
+.ps-arrow--xl.ps-arrow--right {
+  margin-left: 108px;
 }

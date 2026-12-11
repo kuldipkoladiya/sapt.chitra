@@ -240,7 +240,7 @@ export function AdminDashboard() {
 
   if (authState === "checking") {
     return (
-      <div className="min-h-screen bg-[#FCF6F5] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#FDF9EC] flex items-center justify-center p-6">
         <p className="tfp-detail text-[#2d2d2d]">Checking admin session...</p>
       </div>
     );
@@ -248,10 +248,10 @@ export function AdminDashboard() {
 
   if (authState === "unauthenticated" || !draftConfig) {
     return (
-      <div className="min-h-screen bg-[#FCF6F5] flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen bg-[#FDF9EC] flex flex-col items-center justify-center p-6">
         <div className="w-full max-w-[440px] bg-white border border-black/10 p-8 sm:p-10 shadow-sm">
           <div className="text-center mb-8">
-            <p className="tfp-subtitle text-[#a65561] mb-2">SAPT.CHITRA</p>
+            <p className="tfp-subtitle text-[#C4900E] mb-2">SAPT.CHITRA</p>
             <h1 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase m-0">
               Media Admin
             </h1>
@@ -261,7 +261,7 @@ export function AdminDashboard() {
           </div>
 
           {!serverConfigured && (
-            <div className="mb-5 p-3 bg-[#a65561]/10 text-[#a65561] text-[0.8125rem]">
+            <div className="mb-5 p-3 bg-[#C4900E]/10 text-[#C4900E] text-[0.8125rem]">
               Set <code>ADMIN_PASSWORD</code> in your server environment
               variables to enable admin login in production.
             </div>
@@ -283,12 +283,12 @@ export function AdminDashboard() {
                 required
                 autoFocus
                 placeholder="Enter password"
-                className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-2.5 text-[1rem] text-[#2d2d2d] focus:border-[#a65561] focus:outline-none rounded-none"
+                className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-2.5 text-[1rem] text-[#2d2d2d] focus:border-[#C4900E] focus:outline-none rounded-none"
               />
             </div>
 
             {loginError && (
-              <p className="text-[0.8125rem] text-[#a65561] m-0">
+              <p className="text-[0.8125rem] text-[#C4900E] m-0">
                 {loginError}
               </p>
             )}
@@ -296,7 +296,7 @@ export function AdminDashboard() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full tfp-button-pill bg-[#a65561] text-white hover:opacity-90 cursor-pointer border-0"
+              className="w-full tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer border-0"
             >
               {loggingIn ? "Signing In..." : "Sign In"}
             </button>
@@ -305,7 +305,7 @@ export function AdminDashboard() {
           <div className="mt-6 text-center">
             <Link
               href="/"
-              className="text-[0.75rem] uppercase tracking-[0.14rem] text-[#3a3a3a]/70 hover:text-[#a65561]"
+              className="text-[0.75rem] uppercase tracking-[0.14rem] text-[#3a3a3a]/70 hover:text-[#C4900E]"
             >
               ← Back to Website
             </Link>
@@ -342,7 +342,7 @@ export function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FCF6F5] flex flex-col">
+    <div className="min-h-screen bg-[#FDF9EC] flex flex-col">
       {/* Top Action Bar */}
       <header className="sticky top-0 z-40 bg-white border-b border-black/10 px-4 sm:px-8 py-3.5">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -355,8 +355,8 @@ export function AdminDashboard() {
                 className={[
                   "px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-[0.12rem]",
                   storageInfo.configBackend === "ephemeral-readonly"
-                    ? "bg-[#a65561] text-white"
-                    : "bg-[#FCF6F5] text-[#2d2d2d] border border-black/10",
+                    ? "bg-[#E5B324] text-[#1a1817]"
+                    : "bg-[#FDF9EC] text-[#2d2d2d] border border-black/10",
                 ].join(" ")}
                 title={`Images: ${storageInfo.imageBackend} | Config: ${storageInfo.configBackend}`}
               >
@@ -371,7 +371,7 @@ export function AdminDashboard() {
               </span>
             )}
             {hasUnsavedChanges ? (
-              <span className="px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-[0.12rem] bg-[#a65561]/15 text-[#a65561]">
+              <span className="px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-[0.12rem] bg-[#C4900E]/15 text-[#C4900E]">
                 Unsaved Changes
               </span>
             ) : (
@@ -399,7 +399,7 @@ export function AdminDashboard() {
               type="button"
               disabled={saving || !hasUnsavedChanges}
               onClick={handleSave}
-              className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90 disabled:opacity-45 cursor-pointer border-0"
+              className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 disabled:opacity-45 cursor-pointer border-0"
             >
               {saving ? "Publishing..." : "Save & Publish"}
             </button>
@@ -407,7 +407,7 @@ export function AdminDashboard() {
             <Link
               href="/"
               target="_blank"
-              className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#a65561]"
+              className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#C4900E]"
             >
               View Site ↗
             </Link>
@@ -415,7 +415,7 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-white text-[#3a3a3a]/75 border border-black/15 hover:text-[#a65561] cursor-pointer"
+              className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-white text-[#3a3a3a]/75 border border-black/15 hover:text-[#C4900E] cursor-pointer"
             >
               Sign Out
             </button>
@@ -424,7 +424,7 @@ export function AdminDashboard() {
       </header>
 
       {storageInfo?.configBackend === "ephemeral-readonly" && (
-        <div className="px-4 sm:px-8 py-3 text-[0.8125rem] bg-[#a65561] text-white">
+        <div className="px-4 sm:px-8 py-3 text-[0.8125rem] bg-[#E5B324] text-[#1a1817]">
           <div className="max-w-[1440px] mx-auto">
             Running on Vercel without cloud storage environment variables. Add{" "}
             <code className="bg-black/20 px-1.5 py-0.5">
@@ -457,7 +457,7 @@ export function AdminDashboard() {
             "px-4 sm:px-8 py-3 text-[0.875rem] border-b",
             statusMessage.type === "success"
               ? "bg-[#2d2d2d] text-white border-[#2d2d2d]"
-              : "bg-[#a65561]/15 text-[#a65561] border-[#a65561]/30",
+              : "bg-[#C4900E]/15 text-[#C4900E] border-[#C4900E]/30",
           ].join(" ")}
         >
           <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
@@ -490,8 +490,8 @@ export function AdminDashboard() {
                 className={[
                   "w-full text-left px-3 py-2.5 border transition-colors cursor-pointer flex items-center justify-between gap-2",
                   active
-                    ? "bg-[#FCF6F5] border-[#a65561] text-[#2d2d2d]"
-                    : "bg-white border-transparent hover:bg-[#FCF6F5]/60 text-[#3a3a3a]",
+                    ? "bg-[#FDF9EC] border-[#C4900E] text-[#2d2d2d]"
+                    : "bg-white border-transparent hover:bg-[#FDF9EC]/60 text-[#3a3a3a]",
                 ].join(" ")}
               >
                 <span className="text-[0.8125rem] font-medium tracking-[0.06rem] uppercase">
@@ -509,7 +509,7 @@ export function AdminDashboard() {
               type="button"
               disabled={saving}
               onClick={handleResetDefaults}
-              className="w-full px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.12rem] text-[#a65561] bg-white border border-[#a65561]/30 hover:bg-[#a65561]/10 cursor-pointer"
+              className="w-full px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.12rem] text-[#C4900E] bg-white border border-[#C4900E]/30 hover:bg-[#C4900E]/10 cursor-pointer"
             >
               Reset All to Defaults
             </button>
@@ -529,7 +529,7 @@ export function AdminDashboard() {
                   <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
                     Replace any slide photograph, click on a preview to adjust
                     its focal point, or reorder slides on{" "}
-                    <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                    <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
                       /
                     </code>
                     .
@@ -538,7 +538,7 @@ export function AdminDashboard() {
                 <Link
                   href="/"
                   target="_blank"
-                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
+                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#C4900E]"
                 >
                   View Home ↗
                 </Link>
@@ -548,7 +548,7 @@ export function AdminDashboard() {
                 {draftConfig.heroSlides.map((slide, idx) => (
                   <div key={`${slide.id}-${idx}`} className="space-y-2">
                     <div className="flex items-center justify-between gap-2 px-1">
-                      <span className="text-[0.75rem] font-medium uppercase tracking-[0.12rem] text-[#a65561]">
+                      <span className="text-[0.75rem] font-medium uppercase tracking-[0.12rem] text-[#C4900E]">
                         Slide {String(idx + 1).padStart(2, "0")} —{" "}
                         {slide.titleLines.join(" ")}
                       </span>
@@ -640,7 +640,7 @@ export function AdminDashboard() {
                     <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
                       Manage the top banner, bio portrait, quote background, and
                       3-photo Connect collage on{" "}
-                      <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                      <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
                         /about
                       </code>
                       .
@@ -649,7 +649,7 @@ export function AdminDashboard() {
                   <Link
                     href="/about"
                     target="_blank"
-                    className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
+                    className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#C4900E]"
                   >
                     View About ↗
                   </Link>
@@ -770,7 +770,7 @@ export function AdminDashboard() {
                   </h2>
                   <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
                     Update the hero banner displayed on{" "}
-                    <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                    <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
                       /contact
                     </code>
                     .
@@ -779,7 +779,7 @@ export function AdminDashboard() {
                 <Link
                   href="/contact"
                   target="_blank"
-                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
+                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#C4900E]"
                 >
                   View Contact ↗
                 </Link>
@@ -847,11 +847,11 @@ export function AdminDashboard() {
                   <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
                     Update the top banner and the 8 stacked feature link blocks
                     on{" "}
-                    <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                    <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
                       /new-page
                     </code>{" "}
                     &{" "}
-                    <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                    <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
                       /portfolio
                     </code>
                     .
@@ -860,7 +860,7 @@ export function AdminDashboard() {
                 <Link
                   href="/new-page"
                   target="_blank"
-                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
+                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#C4900E]"
                 >
                   View Portfolio ↗
                 </Link>
@@ -977,7 +977,7 @@ export function AdminDashboard() {
                         "px-3 py-1.5 text-[0.75rem] font-medium uppercase tracking-[0.1rem] border cursor-pointer transition-colors",
                         active
                           ? "bg-[#2d2d2d] text-white border-[#2d2d2d]"
-                          : "bg-[#FCF6F5] text-[#2d2d2d] border-black/10 hover:border-[#a65561]",
+                          : "bg-[#FDF9EC] text-[#2d2d2d] border-black/10 hover:border-[#C4900E]",
                       ].join(" ")}
                     >
                       {cat.name} ({cat.projects.length})

@@ -43,8 +43,8 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
       isOverlay
         ? "text-white hover:opacity-80"
         : active
-        ? "text-[#a65561]"
-        : "text-[#2d2d2d] hover:text-[#a65561]",
+        ? "text-[#C4900E]"
+        : "text-[#2d2d2d] hover:text-[#C4900E]",
     ].join(" ");
 
   return (
@@ -111,7 +111,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
                     : "opacity-0 invisible pointer-events-none",
                 ].join(" ")}
               >
-                <ul className="w-[240px] bg-[#FCF6F5] py-[26px] text-center list-none m-0 shadow-sm">
+                <ul className="w-[240px] bg-[#FDF9EC] py-[26px] text-center list-none m-0 shadow-sm">
                   {PORTFOLIO_CATEGORIES.map((category) => {
                     const isActiveCat =
                       pathname.toLowerCase() === category.href.toLowerCase();
@@ -122,8 +122,8 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
                           className={[
                             "block px-4 py-[8px] text-[0.8125rem] font-medium tracking-[0.125rem] uppercase transition-colors duration-200",
                             isActiveCat
-                              ? "text-[#a65561]"
-                              : "text-[#2d2d2d] hover:text-[#a65561]",
+                              ? "text-[#C4900E]"
+                              : "text-[#2d2d2d] hover:text-[#C4900E]",
                           ].join(" ")}
                         >
                           {category.name}
@@ -179,7 +179,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
               type="button"
               onClick={() => setMobileMenuPath(null)}
               aria-label="Close navigation menu"
-              className="p-2 text-[#362d30] hover:text-[#a65561] transition-colors cursor-pointer bg-transparent border-0"
+              className="p-2 text-[#362d30] hover:text-[#C4900E] transition-colors cursor-pointer bg-transparent border-0"
             >
               <svg
                 aria-hidden="true"
@@ -197,7 +197,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
               <Link
                 href="/"
                 onClick={() => setMobileMenuPath(null)}
-                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#a65561]"
+                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#C4900E]"
               >
                 Home
               </Link>
@@ -206,7 +206,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
               <Link
                 href="/about"
                 onClick={() => setMobileMenuPath(null)}
-                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#a65561]"
+                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#C4900E]"
               >
                 About
               </Link>
@@ -216,7 +216,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
                 <Link
                   href="/new-page"
                   onClick={() => setMobileMenuPath(null)}
-                  className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#a65561]"
+                  className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#C4900E]"
                 >
                   Portfolio
                 </Link>
@@ -225,7 +225,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
                   onClick={() => setMobilePortfolioOpen((prev) => !prev)}
                   aria-expanded={mobilePortfolioOpen}
                   aria-label="Toggle portfolio categories"
-                  className="p-1.5 text-[#362d30] hover:text-[#a65561] cursor-pointer bg-transparent border-0"
+                  className="p-1.5 text-[#362d30] hover:text-[#C4900E] cursor-pointer bg-transparent border-0"
                 >
                   <svg
                     aria-hidden="true"
@@ -247,7 +247,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
                       <Link
                         href={category.href}
                         onClick={() => setMobileMenuPath(null)}
-                        className="text-[0.875rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d]/75 hover:text-[#a65561]"
+                        className="text-[0.875rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d]/75 hover:text-[#C4900E]"
                       >
                         {category.name}
                       </Link>
@@ -260,7 +260,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuPath(null)}
-                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#a65561]"
+                className="text-[1.25rem] font-medium tracking-[0.125rem] uppercase text-[#2d2d2d] hover:text-[#C4900E]"
               >
                 Contact
               </Link>

@@ -119,14 +119,14 @@ export default async function AboutPage() {
                 <h2 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase text-[#2d2d2d] m-0">
                   Hi, I am Malay Makwana
                 </h2>
-                <p className="tfp-subtitle text-[#a65561] mt-2.5 mb-0">
+                <p className="tfp-subtitle text-[#C4900E] mt-2.5 mb-0">
                   Architecture &amp; Interior Photographer
                 </p>
               </div>
 
               {/* Left Column: Tall Vertical Portrait overlapping out of the cream box */}
               <div className="md:col-span-5">
-                <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#eae3e1] border border-[#F5EFE6]/25">
+                <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#EFEAD8] border border-[#F5EFE6]/25">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={aboutMedia.portraitImage}
@@ -147,7 +147,7 @@ export default async function AboutPage() {
                   <h2 className="tfp-heading-display text-[2.125rem] lg:text-[2.625rem] tracking-[0.06rem] leading-[1.16] uppercase text-[#2d2d2d] m-0">
                     Hi, I am Malay Makwana
                   </h2>
-                  <p className="tfp-subtitle text-[#a65561] mt-3 mb-0">
+                  <p className="tfp-subtitle text-[#C4900E] mt-3 mb-0">
                     Architecture &amp; Interior Photographer
                   </p>
                 </div>
@@ -220,7 +220,7 @@ export default async function AboutPage() {
         {/* 4. Featured On Editorial Grid */}
         <section className="bg-white py-[65px] md:py-[90px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[75px]">
           <div className="max-w-[1100px] mx-auto text-center">
-            <p className="tfp-detail text-[#a65561] tracking-[0.25rem] mb-10 md:mb-12 mt-0">
+            <p className="tfp-detail text-[#C4900E] tracking-[0.25rem] mb-10 md:mb-12 mt-0">
               Featured On
             </p>
 
@@ -233,7 +233,7 @@ export default async function AboutPage() {
                     href={pub.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="text-[1.05rem] md:text-[1.15rem] font-medium tracking-[0.14rem] leading-[1.35] uppercase text-[#2d2d2d] hover:text-[#a65561] transition-colors duration-200"
+                    className="text-[1.05rem] md:text-[1.15rem] font-medium tracking-[0.14rem] leading-[1.35] uppercase text-[#2d2d2d] hover:text-[#C4900E] transition-colors duration-200"
                     style={{
                       fontFamily:
                         'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
@@ -252,7 +252,7 @@ export default async function AboutPage() {
           <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
             {/* Mobile flanking photos pair */}
             <div className="grid grid-cols-2 gap-4 md:hidden">
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#EFEAD8]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={aboutMedia.ctaLeftImage ?? "/images/slide-09.jpg"}
@@ -261,7 +261,7 @@ export default async function AboutPage() {
                   loading="lazy"
                 />
               </div>
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#EFEAD8]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={aboutMedia.ctaRightImage ?? "/images/slide-08.jpg"}
@@ -274,7 +274,7 @@ export default async function AboutPage() {
 
             {/* Desktop Left Vertical Photo (staggered higher) */}
             <div className="hidden md:block md:col-span-3 md:self-start md:mt-10">
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#EFEAD8]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={aboutMedia.ctaLeftImage ?? "/images/slide-09.jpg"}
@@ -308,7 +308,7 @@ export default async function AboutPage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="tfp-button-pill bg-white text-[#2d2d2d] hover:bg-[#a65561] hover:text-white"
+                  className="tfp-button-pill bg-white text-[#2d2d2d] hover:bg-[#E5B324] hover:text-[#1a1817]"
                 >
                   Contact me
                 </Link>
@@ -317,7 +317,7 @@ export default async function AboutPage() {
 
             {/* Desktop Right Vertical Photo (staggered lower) */}
             <div className="hidden md:block md:col-span-3 md:self-end md:mb-10">
-              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#EFEAD8]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={aboutMedia.ctaRightImage ?? "/images/slide-08.jpg"}

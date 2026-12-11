@@ -2,14 +2,14 @@
 
 :root {
   --primary-background: #ffffff;
-  --accent-background: #fcf6f5;
+  --accent-background: #fdf9ec;
   --primary-paragraphs: #3a3a3a;
   --accent-paragraphs: #3a3a3a;
   --primary-headings: #2d2d2d;
   --accent-headings: #2d2d2d;
   --primary-details: #362d30;
   --accent-details: #362d30;
-  --accent-brand: #a65561;
+  --accent-brand: #e5b324;
   --max-page-width: 2267px;
 }
 

@@ -17,7 +17,7 @@ export function SiteFooter() {
     [
       "tfp-nav-link px-[10px] py-1 transition-opacity duration-200",
       active
-        ? "text-[#a65561]"
+        ? "text-[#C4900E]"
         : "text-[#3a3a3a] hover:opacity-75",
     ].join(" ");
 
@@ -31,7 +31,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SAPT.CHITRA on Facebook"
-            className="text-[#a65561] hover:opacity-80 transition-opacity duration-200"
+            className="text-[#C4900E] hover:opacity-80 transition-opacity duration-200"
           >
             <svg
               aria-hidden="true"
@@ -47,7 +47,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SAPT.CHITRA on Instagram"
-            className="text-[#a65561] hover:opacity-80 transition-opacity duration-200"
+            className="text-[#C4900E] hover:opacity-80 transition-opacity duration-200"
           >
             <svg
               aria-hidden="true"
@@ -85,7 +85,7 @@ export function SiteFooter() {
                 onClick={() => setPortfolioExpanded((prev) => !prev)}
                 aria-expanded={portfolioExpanded}
                 aria-label="Toggle portfolio category links"
-                className="p-1.5 -ml-1 text-[#3a3a3a] hover:text-[#a65561] transition-colors cursor-pointer bg-transparent border-0"
+                className="p-1.5 -ml-1 text-[#3a3a3a] hover:text-[#C4900E] transition-colors cursor-pointer bg-transparent border-0"
               >
                 <svg
                   aria-hidden="true"

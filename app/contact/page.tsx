@@ -53,14 +53,14 @@ export default async function ContactPage() {
                   href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#a65561] hover:opacity-80 transition-opacity"
+                  className="text-[#C4900E] hover:opacity-80 transition-opacity"
                 >
                   Instagram
                 </a>{" "}
                 or email on{" "}
                 <a
                   href="mailto:ishi@saptchitra.com"
-                  className="text-[#a65561] hover:opacity-80 transition-opacity"
+                  className="text-[#C4900E] hover:opacity-80 transition-opacity"
                 >
                   ishi@saptchitra.com
                 </a>
@@ -69,9 +69,9 @@ export default async function ContactPage() {
           </div>
         </section>
 
-        {/* 2. Contact Form Style 3 (Full-width #FCF6F5 band with centered white card) */}
+        {/* 2. Contact Form Style 3 (Full-width #FDF9EC band with centered white card) */}
         <section className="py-[30px] sm:py-[40px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-          <div className="relative bg-[#FCF6F5] py-[70px] px-[15px]">
+          <div className="relative bg-[#FDF9EC] py-[70px] px-[15px]">
             <div className="max-w-[1200px] mx-auto">
               <div className="w-full md:w-8/12 mx-auto">
                 <ContactForm />

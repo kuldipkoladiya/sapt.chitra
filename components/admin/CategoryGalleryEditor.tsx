@@ -122,7 +122,7 @@ export function CategoryGalleryEditor({
           </h3>
           <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
             Manage hero cover banner and masonry gallery photos for{" "}
-            <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+            <code className="text-[0.8rem] bg-[#FDF9EC] px-1.5 py-0.5">
               {category.href}
             </code>
           </p>
@@ -132,7 +132,7 @@ export function CategoryGalleryEditor({
           href={category.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561] hover:text-[#a65561] transition-colors"
+          className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#C4900E] hover:text-[#C4900E] transition-colors"
         >
           View Live Page ↗
         </a>
@@ -161,7 +161,7 @@ export function CategoryGalleryEditor({
 
       {/* Masonry Photo Grid Manager */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FCF6F5] p-4 border border-black/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FDF9EC] p-4 border border-black/10">
           <div>
             <h4 className="tfp-heading-display text-[1.15rem] tracking-[0.05rem] uppercase m-0">
               Gallery Photos ({category.projects.length})
@@ -174,7 +174,7 @@ export function CategoryGalleryEditor({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90 cursor-pointer">
+            <label className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer">
               <span>
                 {bulkUploading ? "Uploading..." : "+ Add Photos (Multi-Upload)"}
               </span>
@@ -214,7 +214,7 @@ export function CategoryGalleryEditor({
                   });
                 })
               }
-              className="px-4 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.14rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#a65561] cursor-pointer transition-colors"
+              className="px-4 py-2.5 text-[0.75rem] font-medium uppercase tracking-[0.14rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#C4900E] cursor-pointer transition-colors"
             >
               + Pick from Library
             </button>
@@ -222,7 +222,7 @@ export function CategoryGalleryEditor({
         </div>
 
         {uploadError && (
-          <p className="text-[0.8125rem] text-[#a65561] m-0">{uploadError}</p>
+          <p className="text-[0.8125rem] text-[#C4900E] m-0">{uploadError}</p>
         )}
 
         {category.projects.length === 0 ? (
@@ -277,7 +277,7 @@ export function CategoryGalleryEditor({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <label className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-[#a65561] text-white hover:opacity-90 cursor-pointer">
+                  <label className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer">
                     <span>Replace</span>
                     <input
                       type="file"
@@ -295,7 +295,7 @@ export function CategoryGalleryEditor({
                         (asset) => replacePhotoAt(index, asset)
                       )
                     }
-                    className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-[#FCF6F5] text-[#2d2d2d] border border-black/15 hover:border-[#a65561] cursor-pointer"
+                    className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-[#FDF9EC] text-[#2d2d2d] border border-black/15 hover:border-[#C4900E] cursor-pointer"
                   >
                     Library
                   </button>
@@ -305,7 +305,7 @@ export function CategoryGalleryEditor({
                     onClick={() =>
                       setEditingIndex(editingIndex === index ? null : index)
                     }
-                    className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#a65561] cursor-pointer"
+                    className="px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-white text-[#2d2d2d] border border-black/15 hover:border-[#C4900E] cursor-pointer"
                   >
                     {editingIndex === index ? "Done" : "Info"}
                   </button>
@@ -313,7 +313,7 @@ export function CategoryGalleryEditor({
                   <button
                     type="button"
                     onClick={() => removePhoto(index)}
-                    className="ml-auto px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-white text-[#a65561] border border-[#a65561]/30 hover:bg-[#a65561]/10 cursor-pointer"
+                    className="ml-auto px-2.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.1rem] bg-white text-[#C4900E] border border-[#C4900E]/30 hover:bg-[#C4900E]/10 cursor-pointer"
                   >
                     Remove
                   </button>
@@ -328,7 +328,7 @@ export function CategoryGalleryEditor({
                         updateProjectField(index, "title", e.target.value)
                       }
                       placeholder="Project title (alt text)"
-                      className="w-full px-2.5 py-1.5 border border-black/15 focus:border-[#a65561] focus:outline-none"
+                      className="w-full px-2.5 py-1.5 border border-black/15 focus:border-[#C4900E] focus:outline-none"
                     />
                     <input
                       type="text"
@@ -337,7 +337,7 @@ export function CategoryGalleryEditor({
                         updateProjectField(index, "architect", e.target.value)
                       }
                       placeholder="Architect / Studio"
-                      className="w-full px-2.5 py-1.5 border border-black/15 focus:border-[#a65561] focus:outline-none"
+                      className="w-full px-2.5 py-1.5 border border-black/15 focus:border-[#C4900E] focus:outline-none"
                     />
                     <div className="flex gap-2">
                       <input
@@ -347,7 +347,7 @@ export function CategoryGalleryEditor({
                           updateProjectField(index, "location", e.target.value)
                         }
                         placeholder="Location"
-                        className="flex-1 px-2.5 py-1.5 border border-black/15 focus:border-[#a65561] focus:outline-none"
+                        className="flex-1 px-2.5 py-1.5 border border-black/15 focus:border-[#C4900E] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -356,7 +356,7 @@ export function CategoryGalleryEditor({
                           updateProjectField(index, "year", e.target.value)
                         }
                         placeholder="Year"
-                        className="w-20 px-2.5 py-1.5 border border-black/15 focus:border-[#a65561] focus:outline-none"
+                        className="w-20 px-2.5 py-1.5 border border-black/15 focus:border-[#C4900E] focus:outline-none"
                       />
                     </div>
                   </div>

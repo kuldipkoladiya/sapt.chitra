@@ -40,7 +40,7 @@ export function PortfolioGallery({ category }: PortfolioGalleryProps) {
       <div className="mb-10">
         <Link
           href="/new-page"
-          className="inline-flex items-center gap-3 text-[0.8125rem] font-medium tracking-[0.15rem] uppercase text-[#3a3a3a]/75 hover:text-[#a65561] transition-colors"
+          className="inline-flex items-center gap-3 text-[0.8125rem] font-medium tracking-[0.15rem] uppercase text-[#3a3a3a]/75 hover:text-[#C4900E] transition-colors"
         >
           <span>←</span>
           <span>All Categories</span>
@@ -48,7 +48,7 @@ export function PortfolioGallery({ category }: PortfolioGalleryProps) {
       </div>
 
       <div className="max-w-[740px] mb-14">
-        <p className="tfp-subtitle text-[#a65561] mb-3">{category.subtitle}</p>
+        <p className="tfp-subtitle text-[#C4900E] mb-3">{category.subtitle}</p>
         <h1 className="tfp-heading-display text-[2.25rem] lg:text-[2.75rem] tracking-[0.04rem] mb-4">
           {category.name}
         </h1>
@@ -62,7 +62,7 @@ export function PortfolioGallery({ category }: PortfolioGalleryProps) {
           <figure
             key={`${project.title}-${index}`}
             className={[
-              "group m-0 bg-[#FCF6F5] overflow-hidden",
+              "group m-0 bg-[#FDF9EC] overflow-hidden",
               index === 0 ? "md:col-span-2" : "",
             ].join(" ")}
           >
@@ -73,7 +73,7 @@ export function PortfolioGallery({ category }: PortfolioGalleryProps) {
             >
               <div
                 className={[
-                  "relative w-full overflow-hidden bg-[#eae3e1]",
+                  "relative w-full overflow-hidden bg-[#EFEAD8]",
                   index === 0 ? "aspect-[16/9]" : "aspect-[4/3]",
                 ].join(" ")}
               >
@@ -94,7 +94,7 @@ export function PortfolioGallery({ category }: PortfolioGalleryProps) {
                   {project.architect} · {project.location}
                 </p>
               </div>
-              <span className="text-[0.75rem] font-medium tracking-[0.15rem] uppercase text-[#a65561]">
+              <span className="text-[0.75rem] font-medium tracking-[0.15rem] uppercase text-[#C4900E]">
                 {project.year}
               </span>
             </figcaption>

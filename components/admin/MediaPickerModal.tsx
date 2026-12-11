@@ -172,8 +172,8 @@ export function MediaPickerModal({
           </button>
         </div>
 
-        <div className="px-6 py-4 bg-[#FCF6F5] border-b border-black/10 flex flex-wrap items-center justify-between gap-3">
-          <label className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90 cursor-pointer">
+        <div className="px-6 py-4 bg-[#FDF9EC] border-b border-black/10 flex flex-wrap items-center justify-between gap-3">
+          <label className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer">
             <span>{uploading ? "Uploading..." : "Upload New Image"}</span>
             <input
               type="file"
@@ -200,7 +200,7 @@ export function MediaPickerModal({
                   "px-3 py-1.5 text-[0.75rem] uppercase tracking-[0.12rem] font-medium border cursor-pointer transition-colors",
                   filter === tab.id
                     ? "bg-[#2d2d2d] text-white border-[#2d2d2d]"
-                    : "bg-white text-[#3a3a3a] border-black/15 hover:border-[#a65561]",
+                    : "bg-white text-[#3a3a3a] border-black/15 hover:border-[#C4900E]",
                 ].join(" ")}
               >
                 {tab.label}
@@ -212,13 +212,13 @@ export function MediaPickerModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search filename..."
-              className="px-3 py-1.5 text-[0.8125rem] bg-white border border-black/15 focus:border-[#a65561] focus:outline-none min-w-[180px]"
+              className="px-3 py-1.5 text-[0.8125rem] bg-white border border-black/15 focus:border-[#C4900E] focus:outline-none min-w-[180px]"
             />
           </div>
         </div>
 
         {error && (
-          <div className="px-6 py-2.5 bg-[#a65561]/10 text-[#a65561] text-[0.8125rem]">
+          <div className="px-6 py-2.5 bg-[#C4900E]/10 text-[#C4900E] text-[0.8125rem]">
             {error}
           </div>
         )}
@@ -250,7 +250,7 @@ export function MediaPickerModal({
                       onClose();
                     }
                   }}
-                  className="group relative border border-black/10 hover:border-[#a65561] bg-[#fafafa] cursor-pointer transition-colors overflow-hidden text-left"
+                  className="group relative border border-black/10 hover:border-[#C4900E] bg-[#fafafa] cursor-pointer transition-colors overflow-hidden text-left"
                 >
                   <div className="aspect-[4/3] w-full bg-[#1a1817]/5 overflow-hidden flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -275,7 +275,7 @@ export function MediaPickerModal({
                         onClick={(e) => handleDeleteAsset(asset, e)}
                         title="Delete uploaded file"
                         aria-label={`Delete ${asset.name}`}
-                        className="text-[0.7rem] uppercase tracking-wider text-[#a65561] hover:underline bg-transparent border-0 cursor-pointer shrink-0 p-0"
+                        className="text-[0.7rem] uppercase tracking-wider text-[#C4900E] hover:underline bg-transparent border-0 cursor-pointer shrink-0 p-0"
                       >
                         Del
                       </button>

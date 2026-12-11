@@ -134,7 +134,7 @@ export function HeroSlider({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
               <div className="mt-[40px]">
                 <Link
                   href={activeSlide.ctaHref}
-                  className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90"
+                  className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90"
                 >
                   {activeSlide.ctaLabel}
                 </Link>

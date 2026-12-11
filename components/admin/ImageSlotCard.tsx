@@ -118,7 +118,7 @@ export function ImageSlotCard({
         {onChangeObjectPosition && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#a65561] shadow"
+            className="pointer-events-none absolute w-3.5 h-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#E5B324] shadow"
             style={{ left: `${focal.x}%`, top: `${focal.y}%` }}
           />
         )}
@@ -132,7 +132,7 @@ export function ImageSlotCard({
           <button
             type="button"
             onClick={() => onChangeObjectPosition("50% 50%")}
-            className="text-[0.7rem] uppercase tracking-[0.1rem] text-[#3a3a3a]/75 hover:text-[#a65561] bg-transparent border-0 cursor-pointer p-0"
+            className="text-[0.7rem] uppercase tracking-[0.1rem] text-[#3a3a3a]/75 hover:text-[#C4900E] bg-transparent border-0 cursor-pointer p-0"
           >
             Focal: {focal.x}% {focal.y}% (Reset)
           </button>
@@ -140,11 +140,11 @@ export function ImageSlotCard({
       </div>
 
       {error && (
-        <p className="text-[0.75rem] text-[#a65561] m-0">{error}</p>
+        <p className="text-[0.75rem] text-[#C4900E] m-0">{error}</p>
       )}
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
-        <label className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-[#a65561] text-white hover:opacity-90 cursor-pointer transition-opacity">
+        <label className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer transition-opacity">
           <span>{uploading ? "Uploading..." : "Upload Image"}</span>
           <input
             type="file"
@@ -158,7 +158,7 @@ export function ImageSlotCard({
         <button
           type="button"
           onClick={onOpenLibrary}
-          className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-[#FCF6F5] text-[#2d2d2d] border border-black/15 hover:border-[#a65561] cursor-pointer transition-colors"
+          className="px-3.5 py-2 text-[0.75rem] font-medium uppercase tracking-[0.12rem] bg-[#FDF9EC] text-[#2d2d2d] border border-black/15 hover:border-[#C4900E] cursor-pointer transition-colors"
         >
           Media Library
         </button>

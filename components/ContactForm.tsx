@@ -74,7 +74,7 @@ export function ContactForm() {
             setHeardAbout("");
             setDetails("");
           }}
-          className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90 cursor-pointer border-0"
+          className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer border-0"
         >
           Send another message
         </button>
@@ -95,7 +95,7 @@ export function ContactForm() {
               Your name <span>*</span>
             </label>
             {errors.name && (
-              <span className="text-[0.75rem] text-[#a65561]">{errors.name}</span>
+              <span className="text-[0.75rem] text-[#C4900E]">{errors.name}</span>
             )}
           </div>
           <input
@@ -104,7 +104,7 @@ export function ContactForm() {
             maxLength={64}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#a65561] focus:outline-none rounded-none"
+            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#E5B324] focus:outline-none rounded-none"
           />
         </div>
 
@@ -118,7 +118,7 @@ export function ContactForm() {
               Email address <span>*</span>
             </label>
             {errors.email && (
-              <span className="text-[0.75rem] text-[#a65561]">{errors.email}</span>
+              <span className="text-[0.75rem] text-[#C4900E]">{errors.email}</span>
             )}
           </div>
           <input
@@ -127,7 +127,7 @@ export function ContactForm() {
             maxLength={64}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#a65561] focus:outline-none rounded-none"
+            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#E5B324] focus:outline-none rounded-none"
           />
         </div>
 
@@ -148,7 +148,7 @@ export function ContactForm() {
                     value={option}
                     checked={projectType === option}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-4 h-4 accent-[#a65561] cursor-pointer"
+                    className="w-4 h-4 accent-[#E5B324] cursor-pointer"
                   />
                   <label
                     htmlFor={id}
@@ -175,7 +175,7 @@ export function ContactForm() {
               id="heard-about"
               value={heardAbout}
               onChange={(e) => setHeardAbout(e.target.value)}
-              className="w-full appearance-none bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] pr-8 text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#a65561] focus:outline-none rounded-none cursor-pointer"
+              className="w-full appearance-none bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] pr-8 text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#E5B324] focus:outline-none rounded-none cursor-pointer"
             >
               <option value="">Select option</option>
               {REFERRAL_SOURCES.map((source) => (
@@ -207,7 +207,7 @@ export function ContactForm() {
               Please give some details about your project <span>*</span>
             </label>
             {errors.details && (
-              <span className="text-[0.75rem] text-[#a65561]">{errors.details}</span>
+              <span className="text-[0.75rem] text-[#C4900E]">{errors.details}</span>
             )}
           </div>
           <textarea
@@ -216,7 +216,7 @@ export function ContactForm() {
             maxLength={5000}
             value={details}
             onChange={(e) => setDetails(e.target.value)}
-            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#a65561] focus:outline-none rounded-none resize-y"
+            className="w-full bg-transparent border-0 border-b border-[#362d30] px-0 py-[10px] text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] focus:border-[#E5B324] focus:outline-none rounded-none resize-y"
           />
         </div>
 
@@ -224,7 +224,7 @@ export function ContactForm() {
         <div className="pt-[10px]">
           <button
             type="submit"
-            className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90 cursor-pointer border-0"
+            className="tfp-button-pill bg-[#E5B324] text-[#1a1817] hover:opacity-90 cursor-pointer border-0"
           >
             Send Message
           </button>

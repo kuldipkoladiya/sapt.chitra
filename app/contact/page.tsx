@@ -7,11 +7,11 @@ import { SOCIAL_LINKS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact - SAPT.CHITRA",
-  description: "Contact Ishita Sitwala of SAPT.CHITRA",
+  description: "Contact Malay Makwana of SAPT.CHITRA",
   openGraph: {
     siteName: "SAPT.CHITRA",
     title: "Contact - SAPT.CHITRA",
-    description: "Contact Ishita Sitwala of SAPT.CHITRA",
+    description: "Contact Malay Makwana of SAPT.CHITRA",
     type: "website",
   },
 };

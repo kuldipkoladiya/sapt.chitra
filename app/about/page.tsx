@@ -7,12 +7,12 @@ import { getSiteMedia } from "@/lib/media-store";
 export const metadata: Metadata = {
   title: "About - SAPT.CHITRA",
   description:
-    "Meet Ishita Sitwala, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
+    "Meet Malay Makwana, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
   openGraph: {
     siteName: "SAPT.CHITRA",
     title: "About - SAPT.CHITRA",
     description:
-      "Meet Ishita Sitwala, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
+      "Meet Malay Makwana, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
     type: "website",
   },
 };
@@ -117,7 +117,7 @@ export default async function AboutPage() {
               {/* Mobile Heading Banner */}
               <div className="md:hidden bg-[#F5EFE6]/25 border border-[#E2D9CC]/25 p-6">
                 <h2 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase text-[#2d2d2d] m-0">
-                  Hi, I am Ishita Sitwala
+                  Hi, I am Malay Makwana
                 </h2>
                 <p className="tfp-subtitle text-[#a65561] mt-2.5 mb-0">
                   Architecture &amp; Interior Photographer
@@ -130,7 +130,7 @@ export default async function AboutPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={aboutMedia.portraitImage}
-                    alt="Ishita Sitwala — SAPT.CHITRA"
+                    alt="Malay Makwana — SAPT.CHITRA"
                     className="w-full h-full object-cover"
                     style={{
                       objectPosition:
@@ -145,7 +145,7 @@ export default async function AboutPage() {
               <div className="md:col-span-7 flex flex-col">
                 <div className="hidden md:flex flex-col justify-center min-h-[220px] lg:min-h-[250px] pb-6 lg:pb-8">
                   <h2 className="tfp-heading-display text-[2.125rem] lg:text-[2.625rem] tracking-[0.06rem] leading-[1.16] uppercase text-[#2d2d2d] m-0">
-                    Hi, I am Ishita Sitwala
+                    Hi, I am Malay Makwana
                   </h2>
                   <p className="tfp-subtitle text-[#a65561] mt-3 mb-0">
                     Architecture &amp; Interior Photographer
@@ -183,7 +183,7 @@ export default async function AboutPage() {
         {/* 3. Full-Width Dark-Overlay Quote Banner */}
         <section
           aria-label="Studio Philosophy"
-          className="relative w-full overflow-hidden bg-[#1a1817] py-[85px] md:py-[125px] px-[20px] sm:px-[40px]"
+          className="relative w-full min-h-[500px] md:min-h-[640px] flex items-end overflow-hidden bg-[#1a1817] pt-[160px] pb-[56px] md:pt-[240px] md:pb-[80px] px-[20px] sm:px-[40px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -195,25 +195,23 @@ export default async function AboutPage() {
             }}
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-black/62" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{ backgroundColor: "rgba(0, 0, 0, 0.64)" }}
+          />
 
-          <div className="relative z-10 max-w-[920px] mx-auto text-center text-white">
+          <div className="relative z-10 w-full max-w-[940px] mx-auto text-center text-white">
             <blockquote className="m-0">
-              <p
-                className="text-[1.2rem] sm:text-[1.4rem] lg:text-[1.6rem] font-normal leading-[1.65] tracking-[0.03rem] text-white m-0"
-                style={{
-                  fontFamily:
-                    'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
-                }}
-              >
+              <p className="text-[1.125rem] sm:text-[1.3rem] lg:text-[1.45rem] font-medium leading-[1.65] tracking-[0.015rem] text-white m-0">
                 &ldquo;Architecture is the language of design, and photography
                 is the art of translating it. Every line, texture, and shadow
                 carries a story worth preserving — transforming spaces into
                 visuals that speak of clarity, warmth, and lasting
                 detail.&rdquo;
               </p>
-              <footer className="mt-6 text-[0.8125rem] font-medium tracking-[0.2rem] uppercase text-white/85">
-                — Ishita Sitwala
+              <footer className="mt-5 text-[0.9375rem] lg:text-[1rem] font-normal tracking-[0.06rem] text-white/95">
+                — Malay Makwana
               </footer>
             </blockquote>
           </div>

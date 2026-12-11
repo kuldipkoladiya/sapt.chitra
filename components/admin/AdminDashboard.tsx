@@ -676,7 +676,7 @@ export function AdminDashboard() {
 
                   <ImageSlotCard
                     label="2. Bio Portrait"
-                    description="Vertical portrait beside the 'Hi, I am Ishita Sitwala' bio card."
+                    description="Vertical portrait beside the 'Hi, I am Malay Makwana' bio card."
                     previewShape="portrait"
                     image={about.portraitImage}
                     objectPosition={about.portraitObjectPosition ?? "50% 25%"}

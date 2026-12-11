@@ -61,7 +61,7 @@ export function ContactForm() {
           Thank you! Your message has been sent.
         </p>
         <p className="text-[1rem] leading-[2] text-[#3a3a3a] mb-8">
-          We appreciate you reaching out{name ? `, ${name}` : ""}. Ishita will
+          We appreciate you reaching out{name ? `, ${name}` : ""}. Malay will
           get back to you soon.
         </p>
         <button

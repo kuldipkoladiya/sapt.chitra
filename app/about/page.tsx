@@ -78,9 +78,28 @@ export default async function AboutPage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.06) 45%, rgba(0,0,0,0.14) 100%)",
+                "linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.36) 100%)",
             }}
           />
+
+          <div
+            className="
+              absolute left-0 right-0 bottom-[80px] z-20
+              sm:left-[45px] sm:right-[45px]
+              md:left-[55px] md:right-[55px]
+              xl:left-[75px] xl:right-[75px]
+              min-h-[25%] flex items-end lg:items-center justify-center
+            "
+          >
+            <div className="w-full max-w-[900px] mx-auto text-center px-4">
+              <h1 className="tfp-hero-title text-white m-0">
+                About the Studio
+              </h1>
+              <p className="tfp-subtitle text-white mt-[20px] mb-0">
+                Architecture &amp; Interior Photography · Ahmedabad &amp; Beyond
+              </p>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -97,9 +116,9 @@ export default async function AboutPage() {
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-14 items-start md:px-10 lg:px-14 md:pt-12">
               {/* Mobile Heading Banner */}
               <div className="md:hidden bg-[#F5EFE6]/25 border border-[#E2D9CC]/25 p-6">
-                <h1 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase text-[#2d2d2d] m-0">
+                <h2 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase text-[#2d2d2d] m-0">
                   Hi, I am Ishita Sitwala
-                </h1>
+                </h2>
                 <p className="tfp-subtitle text-[#a65561] mt-2.5 mb-0">
                   Architecture &amp; Interior Photographer
                 </p>
@@ -125,9 +144,9 @@ export default async function AboutPage() {
               {/* Right Column: Upper heading inside accent box + Lower bio on white */}
               <div className="md:col-span-7 flex flex-col">
                 <div className="hidden md:flex flex-col justify-center min-h-[220px] lg:min-h-[250px] pb-6 lg:pb-8">
-                  <h1 className="tfp-heading-display text-[2.125rem] lg:text-[2.625rem] tracking-[0.06rem] leading-[1.16] uppercase text-[#2d2d2d] m-0">
+                  <h2 className="tfp-heading-display text-[2.125rem] lg:text-[2.625rem] tracking-[0.06rem] leading-[1.16] uppercase text-[#2d2d2d] m-0">
                     Hi, I am Ishita Sitwala
-                  </h1>
+                  </h2>
                   <p className="tfp-subtitle text-[#a65561] mt-3 mb-0">
                     Architecture &amp; Interior Photographer
                   </p>

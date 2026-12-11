@@ -107,10 +107,12 @@ body {
   transition: opacity 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
 }
 
-.tfp-heading-display {
-  font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
-  font-weight: 500;
-  color: var(--primary-headings);
+@layer components {
+  .tfp-heading-display {
+    font-family: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+    font-weight: 500;
+    color: var(--primary-headings);
+  }
 }
 
 /* Pixieset signature thin hairline arrows */

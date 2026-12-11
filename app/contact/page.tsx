@@ -3,6 +3,7 @@ import { HeroBanner } from "@/components/HeroBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ContactForm } from "@/components/ContactForm";
 import { getSiteMedia } from "@/lib/media-store";
+import { SOCIAL_LINKS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact - SAPT.CHITRA",
@@ -47,7 +48,15 @@ export default async function ContactPage() {
               <p className="text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a] m-0">
                 Irrespective of whether you have a project to document or just
                 want to talk about architecture and architecture photography in
-                general or simply to say Hello, do give a shout out on Instagram
+                general or simply to say Hello, do give a shout out on{" "}
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#a65561] hover:opacity-80 transition-opacity"
+                >
+                  Instagram
+                </a>{" "}
                 or email on{" "}
                 <a
                   href="mailto:ishi@saptchitra.com"

@@ -85,6 +85,12 @@ export function getDefaultSiteMedia(): SiteMediaConfig {
         heroImage: "/images/about-banner.jpg",
         heroObjectPosition: "50% 50%",
         portraitImage: "/images/ishita-portrait.jpg",
+        portraitObjectPosition: "50% 25%",
+        quoteBgImage: "/images/slide-02.jpg",
+        quoteBgObjectPosition: "50% 50%",
+        ctaLeftImage: "/images/slide-09.jpg",
+        ctaCenterImage: "/images/slide-01.jpg",
+        ctaRightImage: "/images/slide-08.jpg",
       },
       contact: {
         heroImage: "/images/contact-banner.jpg",
@@ -190,6 +196,26 @@ export function normalizeSiteMediaConfig(raw: unknown): SiteMediaConfig {
       portraitImage: isValidImagePath(data.sections?.about?.portraitImage)
         ? data.sections.about.portraitImage
         : defaults.sections.about.portraitImage,
+      portraitObjectPosition: sanitizeObjectPosition(
+        data.sections?.about?.portraitObjectPosition,
+        defaults.sections.about.portraitObjectPosition ?? "50% 25%"
+      ),
+      quoteBgImage: isValidImagePath(data.sections?.about?.quoteBgImage)
+        ? data.sections.about.quoteBgImage
+        : defaults.sections.about.quoteBgImage,
+      quoteBgObjectPosition: sanitizeObjectPosition(
+        data.sections?.about?.quoteBgObjectPosition,
+        defaults.sections.about.quoteBgObjectPosition ?? "50% 50%"
+      ),
+      ctaLeftImage: isValidImagePath(data.sections?.about?.ctaLeftImage)
+        ? data.sections.about.ctaLeftImage
+        : defaults.sections.about.ctaLeftImage,
+      ctaCenterImage: isValidImagePath(data.sections?.about?.ctaCenterImage)
+        ? data.sections.about.ctaCenterImage
+        : defaults.sections.about.ctaCenterImage,
+      ctaRightImage: isValidImagePath(data.sections?.about?.ctaRightImage)
+        ? data.sections.about.ctaRightImage
+        : defaults.sections.about.ctaRightImage,
     },
     contact: {
       heroImage: isValidImagePath(data.sections?.contact?.heroImage)
@@ -406,6 +432,18 @@ export function collectReferencedImageUrls(
   }
   urls.add(config.sections.about.heroImage);
   urls.add(config.sections.about.portraitImage);
+  if (config.sections.about.quoteBgImage) {
+    urls.add(config.sections.about.quoteBgImage);
+  }
+  if (config.sections.about.ctaLeftImage) {
+    urls.add(config.sections.about.ctaLeftImage);
+  }
+  if (config.sections.about.ctaCenterImage) {
+    urls.add(config.sections.about.ctaCenterImage);
+  }
+  if (config.sections.about.ctaRightImage) {
+    urls.add(config.sections.about.ctaRightImage);
+  }
   urls.add(config.sections.contact.heroImage);
   urls.add(config.sections.portfolioOverview.heroImage);
   for (const block of config.portfolioLinkBlocks) {

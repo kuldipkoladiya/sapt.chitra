@@ -326,7 +326,7 @@ export function AdminDashboard() {
       label: "Home Hero Slider",
       hint: `${draftConfig.heroSlides.length} slides`,
     },
-    { id: "about", label: "About Page", hint: "Banner + Portrait" },
+    { id: "about", label: "About Page", hint: "6 image slots" },
     { id: "contact", label: "Contact Page", hint: "Hero Banner" },
     {
       id: "portfolio-overview",
@@ -616,113 +616,149 @@ export function AdminDashboard() {
           )}
 
           {/* 2. About Page */}
-          {activeSection === "about" && (
-            <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-black/10">
-                <div>
-                  <h2 className="tfp-heading-display text-[1.6rem] tracking-[0.04rem] uppercase m-0">
-                    About Page
-                  </h2>
-                  <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
-                    Update the hero banner and circular photographer portrait on{" "}
-                    <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
-                      /about
-                    </code>
-                    .
-                  </p>
+          {activeSection === "about" && (() => {
+            const about = draftConfig.sections.about;
+            const updateAbout = (
+              patch: Partial<typeof draftConfig.sections.about>
+            ) => {
+              setDraftConfig({
+                ...draftConfig,
+                sections: {
+                  ...draftConfig.sections,
+                  about: { ...about, ...patch },
+                },
+              });
+            };
+
+            return (
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-black/10">
+                  <div>
+                    <h2 className="tfp-heading-display text-[1.6rem] tracking-[0.04rem] uppercase m-0">
+                      About Page
+                    </h2>
+                    <p className="text-[0.875rem] text-[#3a3a3a]/75 m-0 mt-1">
+                      Manage the top banner, bio portrait, quote background, and
+                      3-photo Connect collage on{" "}
+                      <code className="text-[0.8rem] bg-[#FCF6F5] px-1.5 py-0.5">
+                        /about
+                      </code>
+                      .
+                    </p>
+                  </div>
+                  <Link
+                    href="/about"
+                    target="_blank"
+                    className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
+                  >
+                    View About ↗
+                  </Link>
                 </div>
-                <Link
-                  href="/about"
-                  target="_blank"
-                  className="px-4 py-2 text-[0.75rem] font-medium uppercase tracking-[0.14rem] border border-black/15 text-[#2d2d2d] hover:border-[#a65561]"
-                >
-                  View About ↗
-                </Link>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ImageSlotCard
-                  label="About Hero Banner"
-                  description="Top full-width banner behind 'Hello Y'all !'"
-                  image={draftConfig.sections.about.heroImage}
-                  objectPosition={
-                    draftConfig.sections.about.heroObjectPosition
-                  }
-                  onChangeImage={(asset) =>
-                    setDraftConfig({
-                      ...draftConfig,
-                      sections: {
-                        ...draftConfig.sections,
-                        about: {
-                          ...draftConfig.sections.about,
-                          heroImage: asset.url,
-                        },
-                      },
-                    })
-                  }
-                  onChangeObjectPosition={(pos) =>
-                    setDraftConfig({
-                      ...draftConfig,
-                      sections: {
-                        ...draftConfig.sections,
-                        about: {
-                          ...draftConfig.sections.about,
-                          heroObjectPosition: pos,
-                        },
-                      },
-                    })
-                  }
-                  onOpenLibrary={() =>
-                    openLibrary("About Hero Banner", (asset) =>
-                      setDraftConfig({
-                        ...draftConfig,
-                        sections: {
-                          ...draftConfig.sections,
-                          about: {
-                            ...draftConfig.sections.about,
-                            heroImage: asset.url,
-                          },
-                        },
-                      })
-                    )
-                  }
-                />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <ImageSlotCard
+                    label="1. Top Hero Banner"
+                    description="Full-width image at the top of the About page."
+                    image={about.heroImage}
+                    objectPosition={about.heroObjectPosition}
+                    onChangeImage={(asset) =>
+                      updateAbout({ heroImage: asset.url })
+                    }
+                    onChangeObjectPosition={(pos) =>
+                      updateAbout({ heroObjectPosition: pos })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About Top Hero Banner", (asset) =>
+                        updateAbout({ heroImage: asset.url })
+                      )
+                    }
+                  />
 
-                <ImageSlotCard
-                  label="Photographer Portrait"
-                  description="Circular portrait displayed below the story section."
-                  previewShape="circle"
-                  image={draftConfig.sections.about.portraitImage}
-                  onChangeImage={(asset) =>
-                    setDraftConfig({
-                      ...draftConfig,
-                      sections: {
-                        ...draftConfig.sections,
-                        about: {
-                          ...draftConfig.sections.about,
-                          portraitImage: asset.url,
-                        },
-                      },
-                    })
-                  }
-                  onOpenLibrary={() =>
-                    openLibrary("Photographer Portrait", (asset) =>
-                      setDraftConfig({
-                        ...draftConfig,
-                        sections: {
-                          ...draftConfig.sections,
-                          about: {
-                            ...draftConfig.sections.about,
-                            portraitImage: asset.url,
-                          },
-                        },
-                      })
-                    )
-                  }
-                />
+                  <ImageSlotCard
+                    label="2. Bio Portrait"
+                    description="Vertical portrait beside the 'Hi, I am Ishita Sitwala' bio card."
+                    previewShape="portrait"
+                    image={about.portraitImage}
+                    objectPosition={about.portraitObjectPosition ?? "50% 25%"}
+                    onChangeImage={(asset) =>
+                      updateAbout({ portraitImage: asset.url })
+                    }
+                    onChangeObjectPosition={(pos) =>
+                      updateAbout({ portraitObjectPosition: pos })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About Bio Portrait", (asset) =>
+                        updateAbout({ portraitImage: asset.url })
+                      )
+                    }
+                  />
+
+                  <ImageSlotCard
+                    label="3. Quote Banner Background"
+                    description="Full-width dark-overlay photo behind the quote section."
+                    image={about.quoteBgImage ?? "/images/slide-02.jpg"}
+                    objectPosition={about.quoteBgObjectPosition ?? "50% 50%"}
+                    onChangeImage={(asset) =>
+                      updateAbout({ quoteBgImage: asset.url })
+                    }
+                    onChangeObjectPosition={(pos) =>
+                      updateAbout({ quoteBgObjectPosition: pos })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About Quote Background", (asset) =>
+                        updateAbout({ quoteBgImage: asset.url })
+                      )
+                    }
+                  />
+
+                  <ImageSlotCard
+                    label="4. Connect Collage — Center Card"
+                    description="Center vertical photo behind 'Let's Connect' CTA."
+                    previewShape="portrait"
+                    image={about.ctaCenterImage ?? "/images/slide-01.jpg"}
+                    onChangeImage={(asset) =>
+                      updateAbout({ ctaCenterImage: asset.url })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About CTA Center Photo", (asset) =>
+                        updateAbout({ ctaCenterImage: asset.url })
+                      )
+                    }
+                  />
+
+                  <ImageSlotCard
+                    label="5. Connect Collage — Left Photo"
+                    description="Left flanking vertical photo in the bottom CTA collage."
+                    previewShape="portrait"
+                    image={about.ctaLeftImage ?? "/images/slide-09.jpg"}
+                    onChangeImage={(asset) =>
+                      updateAbout({ ctaLeftImage: asset.url })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About CTA Left Photo", (asset) =>
+                        updateAbout({ ctaLeftImage: asset.url })
+                      )
+                    }
+                  />
+
+                  <ImageSlotCard
+                    label="6. Connect Collage — Right Photo"
+                    description="Right flanking vertical photo in the bottom CTA collage."
+                    previewShape="portrait"
+                    image={about.ctaRightImage ?? "/images/slide-08.jpg"}
+                    onChangeImage={(asset) =>
+                      updateAbout({ ctaRightImage: asset.url })
+                    }
+                    onOpenLibrary={() =>
+                      openLibrary("About CTA Right Photo", (asset) =>
+                        updateAbout({ ctaRightImage: asset.url })
+                      )
+                    }
+                  />
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* 3. Contact Page */}
           {activeSection === "contact" && (

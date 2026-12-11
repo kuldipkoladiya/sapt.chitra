@@ -45,6 +45,12 @@ export interface PageSectionsMedia {
     heroImage: string;
     heroObjectPosition: string;
     portraitImage: string;
+    portraitObjectPosition?: string;
+    quoteBgImage?: string;
+    quoteBgObjectPosition?: string;
+    ctaLeftImage?: string;
+    ctaCenterImage?: string;
+    ctaRightImage?: string;
   };
   contact: {
     heroImage: string;

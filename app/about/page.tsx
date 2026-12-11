@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroBanner } from "@/components/HeroBanner";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getSiteMedia } from "@/lib/media-store";
 
 export const metadata: Metadata = {
   title: "About - SAPT.CHITRA",
-  description: "Everything you need to know about SAPT.CHITRA",
+  description:
+    "Meet Ishita Sitwala, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
   openGraph: {
     siteName: "SAPT.CHITRA",
     title: "About - SAPT.CHITRA",
-    description: "Everything you need to know about SAPT.CHITRA",
+    description:
+      "Meet Ishita Sitwala, architect-turned-photographer and founder of SAPT.CHITRA, documenting architecture and interiors across India.",
     type: "website",
   },
 };
@@ -25,7 +27,7 @@ const FEATURED_PUBLICATIONS = [
     href: "https://www.yellowtrace.com.au/md-apartment-ahmedabad-india-saransh-bohemian-residential-interior-design/",
   },
   {
-    name: "domus web",
+    name: "Domus Web",
     href: "https://www.domusweb.it/en/design/2018/09/12/india-un-ufficio-per-avvocati-e-architetti.html",
   },
   {
@@ -33,7 +35,7 @@ const FEATURED_PUBLICATIONS = [
     href: "https://www.dezeen.com/2020/03/14/sarpanch-house-neogenesis-studi0261/",
   },
   {
-    name: "Architecture Digest",
+    name: "Architectural Digest",
     href: "https://www.architecturaldigest.in/content/ad100-2020-the-definitive-list-of-100-most-influential-architects-and-interior-designers-in-india-part-3/",
   },
   {
@@ -41,7 +43,7 @@ const FEATURED_PUBLICATIONS = [
     href: "http://elledecor.in/get-inspired/homes/studio-hinge-narrates-a-tale-of-lineage-through-this-pune-abode-with-a-global-design",
   },
   {
-    name: "Beautifulhomes.in",
+    name: "BeautifulHomes.in",
     href: "https://www.beautifulhomes.com/living/homes/a-modern-era-bungalow-in-ahmedabad-becomes-a-store-studio-and-cafe-for-clothing-brand-tilla.html",
   },
   { name: "Better Interiors", href: "#better-interiors" },
@@ -57,137 +59,257 @@ export default async function AboutPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <HeroBanner
-        titleLines={["Hello", "Y'all", "!"]}
-        subtitle="Get to know me a little better"
-        image={aboutMedia.heroImage}
-        objectPosition={aboutMedia.heroObjectPosition}
-        alt="SAR Residence photographed by SAPT.CHITRA"
-      />
+      {/* 1. Full-Width Top Hero Image with Overlay Header */}
+      <div className="relative w-full">
+        <SiteHeader variant="overlay" />
+        <section
+          aria-label="About SAPT.CHITRA"
+          className="relative w-full h-[100dvh] min-h-[560px] overflow-hidden bg-[#1a1817]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={aboutMedia.heroImage}
+            alt="Architectural space photographed by SAPT.CHITRA"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: aboutMedia.heroObjectPosition }}
+            loading="eager"
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.06) 45%, rgba(0,0,0,0.14) 100%)",
+            }}
+          />
+        </section>
+      </div>
 
-      {/* Main Content Blocks matching Pixieset Theme 4 */}
       <main className="flex-1 bg-white">
-        {/* 1. Single Text Block */}
-        <section className="py-[30px] sm:py-[40px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-          <div className="max-w-[1200px] mx-auto">
-            <div className="w-full md:w-10/12 lg:w-8/12 mx-auto">
-              <h2
-                className="text-[1.75rem] lg:text-[2rem] font-medium tracking-[0.031rem] lg:tracking-[0.031rem] leading-[1.2] lg:leading-[1.28] text-[#2d2d2d] mb-4"
+        {/* 2. Asymmetric Bio Block: warm cream #F5EFE6 box + overlapping portrait */}
+        <section className="py-[50px] md:py-[85px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[75px]">
+          <div className="max-w-[1280px] mx-auto relative">
+            {/* Desktop accent backdrop spanning upper half behind portrait & heading */}
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute inset-x-0 top-0 h-[56%] bg-[#F5EFE6]/25 border border-[#E2D9CC]/25"
+            />
+
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-14 items-start md:px-10 lg:px-14 md:pt-12">
+              {/* Mobile Heading Banner */}
+              <div className="md:hidden bg-[#F5EFE6]/25 border border-[#E2D9CC]/25 p-6">
+                <h1 className="tfp-heading-display text-[2rem] tracking-[0.06rem] uppercase text-[#2d2d2d] m-0">
+                  Hi, I am Ishita Sitwala
+                </h1>
+                <p className="tfp-subtitle text-[#a65561] mt-2.5 mb-0">
+                  Architecture &amp; Interior Photographer
+                </p>
+              </div>
+
+              {/* Left Column: Tall Vertical Portrait overlapping out of the cream box */}
+              <div className="md:col-span-5">
+                <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#eae3e1] border border-[#F5EFE6]/25">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={aboutMedia.portraitImage}
+                    alt="Ishita Sitwala — SAPT.CHITRA"
+                    className="w-full h-full object-cover"
+                    style={{
+                      objectPosition:
+                        aboutMedia.portraitObjectPosition ?? "50% 25%",
+                    }}
+                    loading="eager"
+                  />
+                </div>
+              </div>
+
+              {/* Right Column: Upper heading inside accent box + Lower bio on white */}
+              <div className="md:col-span-7 flex flex-col">
+                <div className="hidden md:flex flex-col justify-center min-h-[220px] lg:min-h-[250px] pb-6 lg:pb-8">
+                  <h1 className="tfp-heading-display text-[2.125rem] lg:text-[2.625rem] tracking-[0.06rem] leading-[1.16] uppercase text-[#2d2d2d] m-0">
+                    Hi, I am Ishita Sitwala
+                  </h1>
+                  <p className="tfp-subtitle text-[#a65561] mt-3 mb-0">
+                    Architecture &amp; Interior Photographer
+                  </p>
+                </div>
+
+                <div className="md:pt-8 space-y-4 text-[0.95rem] lg:text-[1rem] font-normal leading-[1.95] text-[#3a3a3a]">
+                  <p className="m-0">
+                    Having studied architecture at SCET, Surat and completed a
+                    Master of Architecture from Cornell University, I spent
+                    three years in architectural practice before turning my
+                    lifelong love for photography into my full-time craft.
+                  </p>
+                  <p className="m-0">
+                    My passion for documenting buildings began early with
+                    Lomography and later grew in Chicago, photographing landmark
+                    structures across the city. Encouraged by my partner Ravi
+                    Mistry, an educator and accomplished photographer, and
+                    trusted by college friends with my earliest commissions,
+                    each project led to another — culminating in{" "}
+                    <strong className="font-medium text-[#2d2d2d]">
+                      SAPT.CHITRA
+                    </strong>
+                    . Today I collaborate with architects, interior designers,
+                    and hospitality brands across India, with features in
+                    Architectural Digest, Dezeen, ArchDaily, Elle Decor, and
+                    Domus Web.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Full-Width Dark-Overlay Quote Banner */}
+        <section
+          aria-label="Studio Philosophy"
+          className="relative w-full overflow-hidden bg-[#1a1817] py-[85px] md:py-[125px] px-[20px] sm:px-[40px]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={aboutMedia.quoteBgImage ?? "/images/slide-02.jpg"}
+            alt="Architectural facade in morning light"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{
+              objectPosition: aboutMedia.quoteBgObjectPosition ?? "50% 50%",
+            }}
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-black/62" />
+
+          <div className="relative z-10 max-w-[920px] mx-auto text-center text-white">
+            <blockquote className="m-0">
+              <p
+                className="text-[1.2rem] sm:text-[1.4rem] lg:text-[1.6rem] font-normal leading-[1.65] tracking-[0.03rem] text-white m-0"
                 style={{
                   fontFamily:
                     'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
                 }}
               >
-                The story of a photographer
-              </h2>
+                &ldquo;Architecture is the language of design, and photography
+                is the art of translating it. Every line, texture, and shadow
+                carries a story worth preserving — transforming spaces into
+                visuals that speak of clarity, warmth, and lasting
+                detail.&rdquo;
+              </p>
+              <footer className="mt-6 text-[0.8125rem] font-medium tracking-[0.2rem] uppercase text-white/85">
+                — Ishita Sitwala
+              </footer>
+            </blockquote>
+          </div>
+        </section>
 
-              <div className="space-y-4 text-[0.9357rem] lg:text-[1rem] font-normal leading-[2] text-[#3a3a3a]">
-                <p className="m-0">
-                  While Ishita Sitwala has studied architecture from renowned
-                  institutes namely Bachelors Of Architecture from SCET, Surat
-                  and Masters in Architecture from Cornell University, no later
-                  than 3 years into the practice, she ventured into making a
-                  career out of her love for photography.
-                </p>
-                <p className="m-0">
-                  The passion for documenting and capturing&nbsp;buildings
-                  budded quite early, while studying architecture, going back to
-                  the basics of photography through Lomography and later in
-                  Chicago, documenting each &amp; every building during her few
-                  months there. But love inspired her to change her path
-                  completely. Getting married to an educator who also happened
-                  to be a marvelous photographer, Ravi Mistry, re-wrote the
-                  success story for her.
-                </p>
-                <p className="m-0 text-justify">
-                  It was at this time that a few college friends gave her her
-                  first break at documenting their projects, one project led to
-                  another&nbsp;but her eye for details fastened her the way
-                  through this new field. She was lucky enough to have gotten
-                  published quickly , got to document many privileged projects
-                  with some fabulous architects and designers and she has not
-                  looked back ever since.
-                </p>
-              </div>
+        {/* 4. Featured On Editorial Grid */}
+        <section className="bg-white py-[65px] md:py-[90px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[75px]">
+          <div className="max-w-[1100px] mx-auto text-center">
+            <p className="tfp-detail text-[#a65561] tracking-[0.25rem] mb-10 md:mb-12 mt-0">
+              Featured On
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-y-8 gap-x-6 items-center justify-items-center">
+              {FEATURED_PUBLICATIONS.map((pub) => {
+                const isExternal = pub.href.startsWith("http");
+                return (
+                  <a
+                    key={pub.name}
+                    href={pub.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className="text-[1.05rem] md:text-[1.15rem] font-medium tracking-[0.14rem] leading-[1.35] uppercase text-[#2d2d2d] hover:text-[#a65561] transition-colors duration-200"
+                    style={{
+                      fontFamily:
+                        'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
+                    }}
+                  >
+                    {pub.name}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* 2. Single Circular Portrait Block */}
-        <section className="py-[30px] sm:py-[40px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-          <div className="max-w-[1200px] mx-auto">
-            <div className="w-full md:w-8/12 lg:w-6/12 mx-auto">
-              <div className="relative w-full aspect-square rounded-full overflow-hidden bg-white">
+        {/* 5. Three-Photo Staggered CTA Collage ("Let's Connect") */}
+        <section className="bg-white pb-[70px] md:pb-[100px] pt-[10px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[75px]">
+          <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
+            {/* Mobile flanking photos pair */}
+            <div className="grid grid-cols-2 gap-4 md:hidden">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={aboutMedia.portraitImage}
-                  alt="Ishita Sitwala — SAPT.CHITRA"
-                  className="absolute left-0 w-full h-auto"
-                  style={{ top: "-5.18%" }}
+                  src={aboutMedia.ctaLeftImage ?? "/images/slide-09.jpg"}
+                  alt="Architectural detail — SAPT.CHITRA"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={aboutMedia.ctaRightImage ?? "/images/slide-08.jpg"}
+                  alt="Analogue architectural study — SAPT.CHITRA"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
                 />
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 3. As Featured In (Vendor Links Style 1) */}
-        <section className="py-[30px] sm:py-[40px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-          <div className="py-[40px] md:py-[60px] lg:pt-[40px] lg:pb-[60px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-            <div className="max-w-[1200px] mx-auto text-center">
-              <p className="tfp-detail text-[#2d2d2d] mb-0 md:mb-[30px]">
-                As featured in
-              </p>
-
-              <div className="flex flex-col md:flex-row md:flex-wrap items-center justify-center">
-                {FEATURED_PUBLICATIONS.map((pub) => {
-                  const isExternal = pub.href.startsWith("http");
-                  return (
-                    <div
-                      key={pub.name}
-                      className="mt-[40px] md:mt-[30px] md:mx-[30px]"
-                    >
-                      {isExternal ? (
-                        <a
-                          href={pub.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[1.25rem] lg:text-[1.375rem] font-medium tracking-[0.125rem] leading-[1.33] lg:leading-[1.18] uppercase text-[#3a3a3a] hover:text-[#a65561] transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
-                          }}
-                        >
-                          {pub.name}
-                        </a>
-                      ) : (
-                        <a
-                          href={pub.href}
-                          className="text-[1.25rem] lg:text-[1.375rem] font-medium tracking-[0.125rem] leading-[1.33] lg:leading-[1.18] uppercase text-[#3a3a3a] hover:text-[#a65561] transition-colors duration-200"
-                          style={{
-                            fontFamily:
-                              'var(--font-barlow-condensed), "Barlow Condensed", sans-serif',
-                          }}
-                        >
-                          {pub.name}
-                        </a>
-                      )}
-                    </div>
-                  );
-                })}
+            {/* Desktop Left Vertical Photo (staggered higher) */}
+            <div className="hidden md:block md:col-span-3 md:self-start md:mt-10">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={aboutMedia.ctaLeftImage ?? "/images/slide-09.jpg"}
+                  alt="Architectural detail — SAPT.CHITRA"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 4. Contact Me Button Block */}
-        <section className="py-[30px] sm:py-[40px] px-[15px] sm:px-[30px] md:px-[40px] xl:px-[60px]">
-          <div className="max-w-[1200px] mx-auto text-center">
-            <Link
-              href="/contact"
-              className="tfp-button-pill bg-[#a65561] text-white hover:opacity-90"
-            >
-              Contact me
-            </Link>
+            {/* Center Tall Hero CTA Card */}
+            <div className="md:col-span-6 relative min-h-[460px] md:min-h-[600px] overflow-hidden bg-[#1a1817] flex items-center justify-center p-8 sm:p-12 text-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={aboutMedia.ctaCenterImage ?? "/images/slide-01.jpg"}
+                alt="Architectural courtyard — SAPT.CHITRA"
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-black/55" />
+
+              <div className="relative z-10 max-w-[440px] mx-auto text-white">
+                <h2 className="tfp-heading-display text-[2.25rem] lg:text-[2.75rem] tracking-[0.06rem] uppercase text-white m-0">
+                  Let&apos;s Connect
+                </h2>
+                <p className="text-[0.95rem] lg:text-[1rem] font-normal leading-[1.85] text-white/90 mt-4 mb-8">
+                  I work with architects, designers, and brands to create
+                  imagery that highlights the beauty of architecture and
+                  interiors. If you&apos;re looking to showcase your project
+                  with timeless visuals, I&apos;d love to collaborate.
+                </p>
+                <Link
+                  href="/contact"
+                  className="tfp-button-pill bg-white text-[#2d2d2d] hover:bg-[#a65561] hover:text-white"
+                >
+                  Contact me
+                </Link>
+              </div>
+            </div>
+
+            {/* Desktop Right Vertical Photo (staggered lower) */}
+            <div className="hidden md:block md:col-span-3 md:self-end md:mb-10">
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#eae3e1]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={aboutMedia.ctaRightImage ?? "/images/slide-08.jpg"}
+                  alt="Analogue architectural study — SAPT.CHITRA"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
           </div>
         </section>
       </main>

@@ -561,6 +561,6 @@ export const PUBLICATIONS = [
 
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/sapt.chitra/",
-  instagram: "https://www.instagram.com/sapt.chitra/",
+  instagram: "https://www.instagram.com/sapt.chitra?avpt=M2hmbG9zZjhlcjJ5",
   email: "ishi@saptchitra.com",
 };
